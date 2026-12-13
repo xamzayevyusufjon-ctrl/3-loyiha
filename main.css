@@ -1,249 +1,48 @@
-
-/* ==============================
-   1. 360 DEGREE ROTATION
-============================== */
-
-.product img {
-    transition: transform 1.2s ease, filter .5s;
-    transform-style: preserve-3d;
+body {
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    backround: #f0f2f5;
+    font-family: sans-serif;
 }
+.contact_form{
+    background: white;
+    padding:  2rem;
+    border-radius: 10px;
+    width: 350px;
+    display: grid;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 
-.product:hover img {
-    transform: rotateY(360deg) scale(1.08);
-    filter: brightness(1.1);
 }
-
-/* ==============================
-   2. 3D PRODUCT CARDS
-============================== */
-
-.product {
-    position: relative;
-    overflow: hidden;
-    transition: .5s;
-    transform-style: preserve-3d;
+h2 {
+    text-align: center;
+    margin: 0 0 10px;
 }
+label {
+    font-weight: bold;
+    color: #444;
 
-.product:hover {
-    transform: translateY(-12px) rotateX(5deg);
-    box-shadow: 0 20px 35px rgba(0,0,0,.15);
-    border-color: #237d78;
 }
-
-/* ==============================
-   3. IMAGE ZOOM
-============================== */
-
-.new-card img {
-    transition: transform .8s ease;
+input , textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
 }
-
-.new-card:hover img {
-    transform: scale(1.2);
+input:focus, textarea:focus {
+    border-color: #3b82f6;
 }
-
-/* ==============================
-   4. BUTTON ANIMATION
-============================== */
-
-.btn {
-    position: relative;
-    overflow: hidden;
-    transition: .4s;
+button {
+    padding: 12px;
+    background: #3b82f6;
+    color: white;
+    border: none ;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
 }
-
-.btn:hover {
-    transform: scale(1.08);
-    box-shadow: 0 8px 20px rgba(214,173,100,.5);
-    animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(214,173,100,.5);
-    }
-    50% {
-        box-shadow: 0 0 0 10px rgba(214,173,100,0);
-    }
-}
-
-/* ==============================
-   5. STATISTICS HOVER
-============================== */
-
-.stat {
-    transition: .4s;
-    cursor: pointer;
-}
-
-.stat:hover {
-    transform: translateY(-10px) scale(1.12);
-}
-
-.stat h2 {
-    transition: .4s;
-}
-
-.stat:hover h2 {
-    color: #ffda8c;
-}
-
-/* ==============================
-   6. FLOATING IMAGES
-============================== */
-
-.about img,
-.manufacturer img {
-    animation: floating 4s ease-in-out infinite;
-}
-
-@keyframes floating {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-/* ==============================
-   7. SHINING CARD EFFECT
-============================== */
-
-.product::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.5),
-        transparent
-    );
-    transform: skewX(-25deg);
-    transition: .7s;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.product:hover::before {
-    left: 150%;
-}
-
-/* ==============================
-   8. NAVBAR UNDERLINE
-============================== */
-
-nav ul a {
-    position: relative;
-}
-
-nav ul a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -7px;
-    width: 0;
-    height: 2px;
-    background: #d6ad64;
-    transition: .4s;
-}
-
-nav ul a:hover::after {
-    width: 100%;
-}
-
-/* ==============================
-   9. HERO TEXT ANIMATION
-============================== */
-
-.hero-content h1 {
-    animation: slideUp 1s ease;
-}
-
-.hero-content p {
-    animation: slideUp 1.4s ease;
-}
-
-.hero-content .btn {
-    animation: slideUp 1.7s ease;
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ==============================
-   10. TESTIMONIAL IMAGE
-============================== */
-
-.testimonial > img {
-    transition: .7s;
-}
-
-.testimonial > img:hover {
-    transform: scale(1.05) rotate(2deg);
-    border-radius: 20px;
-}
-
-/* ==============================
-   11. NEWSLETTER EFFECT
-============================== */
-
-.newsletter {
-    background-attachment: fixed;
-}
-
-.subscribe input:focus {
-    box-shadow: 0 0 15px rgba(255,255,255,.5);
-}
-
-/* ==============================
-   12. FOOTER HOVER
-============================== */
-
-.footer-col a {
-    transition: .3s;
-}
-
-.footer-col a:hover {
-    transform: translateX(8px);
-    color: #d6ad64;
-}
-
-/* ==============================
-   13. LOGO ANIMATION
-============================== */
-
-.logo {
-    transition: .5s;
-    cursor: pointer;
-}
-
-.logo:hover {
-    transform: rotate(-5deg) scale(1.15);
-    color: #d6ad64;
-}
-
-/* ==============================
-   14. REDUCE MOTION ACCESSIBILITY
-============================== */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+button : hover {
+    background: #263eb;
 }
